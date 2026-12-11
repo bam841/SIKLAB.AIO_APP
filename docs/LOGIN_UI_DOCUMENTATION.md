@@ -291,3 +291,32 @@ The entry-point Android Activity that inflates and displays `activity_main.xml`.
 | `#D96236` | Login button fill | Muted terracotta/ember primary action color suited to SIKLAB.AIO. |
 | `#F5F2EE` / `#FFF9F5` | Primary text | Warm off-white text for easy reading without harsh contrast. |
 | `#A8A39D` | Secondary text, hints, eye icon | Muted warm grey for clear visual hierarchy. |
+
+---
+
+## 5. Interactive Flame Mascot & Matching App Icon
+
+### 5.1 `FlameMascotView` (`app/src/main/java/com/example/siklabaio/ui/FlameMascotView.kt`)
+
+A reusable, zero-dependency custom Android `View` rendered on `Canvas` with smooth `ValueAnimator` transitions and placed above the login title (`R.id.flameMascot` in `activity_main.xml`):
+
+| State | Trigger | Visual Behavior |
+| :--- | :--- | :--- |
+| `IDLE` | Initial screen / no field focused | Continuous gentle flame flicker + natural random eye blinking. |
+| `TRACKING` | Username field focused & typing | Pupils glide horizontally (`-1f..1f` across `0..24` characters) and look slightly downward toward the box. |
+| `PASSWORD_HIDDEN` | Password field focused (masked) | Both little flame-hands smoothly rise to cover the eyes, with eyes gently closed behind them. |
+| `PASSWORD_PEEK` | Password field focused + eye toggle ON | Right hand lowers so the mascot peeks downward with one eye while the left eye stays covered. |
+| `SUCCESS` | Valid `LOGIN` tap (non-empty username, password ≥ 4 chars) | Happy curved `^ ^` eyes, cheerful open smile, rosy cheeks, and an upbeat vertical bounce. |
+| `ERROR` | Invalid `LOGIN` tap | Shocked/worried eyes with angled eyebrows, wavy mouth, and a horizontal damped shake. |
+
+### 5.2 Password Visibility Icons & Wiring
+- `app/src/main/res/drawable/ic_visibility.xml` and `ic_visibility_off.xml` power `tilPassword`'s `app:endIconMode="custom"` toggle so `MainActivity.kt` deterministically switches `PasswordTransformationMethod`, preserves cursor position, swaps icons, and calls `flameMascot.setPasswordVisible(...)`.
+
+### 5.3 Matching Launcher Icons & Brand SVG
+- **Adaptive Launcher Icon** (`mipmap-anydpi/ic_launcher.xml` & `ic_launcher_round.xml`):
+  - `res/drawable/ic_launcher_background.xml`: dark charcoal-ember gradient with soft radial center glow.
+  - `res/drawable/ic_launcher_foreground.xml`: simplified, high-contrast flame mascot safely centered inside Android's `66dp` adaptive icon safe zone.
+  - `res/drawable/ic_launcher_monochrome.xml`: single-color silhouette with cutout eyes for Android 13+ Material You themed icons.
+- **In-App Logo**: `res/drawable/ic_siklab_logo.xml` (`48dp × 48dp` rounded-square badge vector).
+- **Standalone Brand/Favicon SVG**: `assets/icon.svg` (`512×512` viewBox, bold centered silhouette in a rounded-square badge readable from `16×16` to `512×512`).
+

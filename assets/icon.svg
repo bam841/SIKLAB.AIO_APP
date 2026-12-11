@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="SIKLAB.AIO flame mascot icon">
+  <defs>
+    <linearGradient id="badgeBg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#2F2A28" />
+      <stop offset="55%" stop-color="#1E1B1A" />
+      <stop offset="100%" stop-color="#131110" />
+    </linearGradient>
+    <radialGradient id="ambientGlow" cx="50%" cy="54%" r="42%">
+      <stop offset="0%" stop-color="#FF6F24" stop-opacity="0.32" />
+      <stop offset="60%" stop-color="#FF8C24" stop-opacity="0.10" />
+      <stop offset="100%" stop-color="#FF8C24" stop-opacity="0" />
+    </radialGradient>
+    <linearGradient id="outerFlame" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFBA49" />
+      <stop offset="52%" stop-color="#FF8321" />
+      <stop offset="100%" stop-color="#E44918" />
+    </linearGradient>
+    <linearGradient id="innerCore" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFF7B8" />
+      <stop offset="60%" stop-color="#FFDF5E" />
+      <stop offset="100%" stop-color="#FFB833" />
+    </linearGradient>
+  </defs>
+
+  <!-- Rounded-square dark badge -->
+  <rect x="16" y="16" width="480" height="480" rx="112" fill="url(#badgeBg)" />
+  <circle cx="256" cy="274" r="200" fill="url(#ambientGlow)" />
+
+  <!-- Bold outer flame silhouette -->
+  <path
+    fill="url(#outerFlame)"
+    d="M256,422 C156,422 112,350 133,266 C147,208 190,174 212,146 C228,126 240,106 256,88 C282,120 303,150 309,180 C324,162 343,166 346,192 C378,236 392,306 370,359 C351,403 311,422 256,422 Z" />
+
+  <!-- Bright yellow inner core -->
+  <path
+    fill="url(#innerCore)"
+    d="M256,399 C191,399 166,348 183,289 C196,245 227,218 256,188 C285,218 316,247 329,291 C346,350 321,399 256,399 Z" />
+
+  <!-- Crisp dark eyes + specular catchlights -->
+  <circle cx="212" cy="291" r="24" fill="#1E1716" />
+  <circle cx="300" cy="291" r="24" fill="#1E1716" />
+  <circle cx="204" cy="282" r="8.5" fill="#FFFFFF" />
+  <circle cx="292" cy="282" r="8.5" fill="#FFFFFF" />
+
+  <!-- Friendly curved smile -->
+  <path
+    d="M236,334 Q256,355 276,334"
+    fill="none"
+    stroke="#1E1716"
+    stroke-width="13"
+    stroke-linecap="round" />
+</svg>
